@@ -1,0 +1,77 @@
+:root {
+  color-scheme: light;
+  --color-bg: #ffffff;
+  --color-text: #171717;
+  --color-muted: #595959;
+  --color-focus: #171717;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  font-size: 1rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.blank-page {
+  min-height: 100vh;
+  /* Follow mobile browser chrome while keeping a viewport-unit fallback. */
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.blank-page-content {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 2rem 1rem;
+}
+
+.blank-page-content h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.blank-page-footer {
+  padding: 1.5rem 1rem;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  text-align: center;
+}
