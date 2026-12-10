@@ -1,0 +1,81 @@
+html, html body, #root { height: 100%; overflow: hidden; overscroll-behavior: none; }
+html .app {
+  height: 100dvh;
+  min-height: 0;
+  padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+  overflow: hidden;
+}
+.app .header { height: clamp(60px, 12dvh, 100px); flex-shrink: 0; }
+.app .main { min-height: 0; padding: 10px 0 16px; overflow: hidden; }
+.app .welcome { min-height: 0; padding: 0 0 clamp(12px, 4dvh, 42px); }
+.app .liquid-mark { width: clamp(48px, 9dvh, 78px); height: clamp(48px, 9dvh, 78px); margin-bottom: clamp(10px, 3dvh, 28px); }
+.app .welcome h1 { margin: 10px 0; font-size: clamp(28px, 5dvh, 45px); }
+.app .welcome p { line-height: 1.8; }
+.app .suggestions { margin-top: clamp(12px, 3dvh, 28px); }
+.app .composer-area { flex-shrink: 0; }
+.app .composer { padding: 16px 18px 12px; }
+.app .composer textarea { min-height: 45px; height: clamp(45px, 8dvh, 64px); }
+.app .privacy { margin-top: 10px; }
+.app .footer {
+  position: fixed;
+  z-index: 30;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: calc(64px + env(safe-area-inset-bottom, 0px));
+  min-height: 0;
+  padding: 0;
+}
+.app .dock {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  border-width: 1px 0 0;
+  justify-content: center;
+  padding: 8px 16px calc(8px + env(safe-area-inset-bottom, 0px));
+  background: rgba(241, 246, 252, .8);
+  box-shadow: inset 0 1px 0 white, 0 -6px 30px #465d7d08;
+}
+.app .dock button { min-height: 44px; }
+.app .footer-note, .app .footer-right { display: none; }
+.app .conversation { gap: 12px; }
+.app .messages { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 10px 6px; }
+.app .modal {
+  position: fixed;
+  z-index: 20;
+  inset: 0 0 calc(64px + env(safe-area-inset-bottom, 0px));
+  width: 100%;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: #f0f3f7;
+  box-shadow: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.app .modal-inner { width: min(640px, 100%); margin: 0 auto; padding: clamp(24px, 6dvh, 64px) 24px; }
+.app .modal[open] { animation: none; }
+.app .model-controls select { min-width: 0; }
+@media (max-height: 700px) {
+  .app .welcome p { display: none; }
+  .app .welcome { padding-bottom: 16px; }
+  .app .liquid-mark { margin-bottom: 12px; }
+  .app .suggestions { margin-top: 14px; }
+  .app .header { height: 60px; }
+}
+@media (max-height: 540px) {
+  .app .liquid-mark, .app .welcome .eyebrow, .app .suggestions, .app .privacy { display: none; }
+  .app .welcome { padding-bottom: 6px; }
+  .app .welcome h1 { font-size: 26px; margin: 4px 0; }
+  .app .main { justify-content: center; padding: 4px 0 8px; }
+  .app .composer { padding: 8px 14px; }
+}
+@media (max-width: 380px) {
+  .app .suggestion { padding: 8px; font-size: 10px; }
+  .app .suggestion svg { display: none; }
+  .app .model-controls { flex: 1; }
+  .app .model-controls select { max-width: 115px; }
+}
